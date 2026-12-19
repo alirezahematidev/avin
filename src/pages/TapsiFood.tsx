@@ -32,7 +32,7 @@ export default function TapsiFood() {
             <EcosystemDiagram />
           </div>
 
-          <div className="sub-product" style={{ "--accent-rgb": "var(--merchant-rgb)" } as CSSProperties}>
+          <div className="sub-product" id="tapsi-merchant" style={{ "--accent-rgb": "var(--merchant-rgb)" } as CSSProperties}>
             <span className="sub-flag" style={{ background: "var(--merchant)" }}>
               01 · MERCHANT APP
             </span>
@@ -314,7 +314,7 @@ export default function TapsiFood() {
             </ol>
           </div>
 
-          <div className="sub-product sub-product--customer" style={{ "--accent-rgb": "var(--customer-rgb)" } as CSSProperties}>
+          <div className="sub-product sub-product--customer" id="tapsi-customer" style={{ "--accent-rgb": "var(--customer-rgb)" } as CSSProperties}>
             <span className="sub-flag" style={{ background: "var(--customer)" }}>
               02 · CUSTOMER APP
             </span>
@@ -593,7 +593,7 @@ export default function TapsiFood() {
             </ol>
           </div>
 
-          <div className="sub-product" style={{ "--accent-rgb": "var(--chef-rgb)" } as CSSProperties}>
+          <div className="sub-product" id="tapsi-chef" style={{ "--accent-rgb": "var(--chef-rgb)" } as CSSProperties}>
             <span className="sub-flag" style={{ background: "var(--chef)" }}>
               03 · CHEF
             </span>

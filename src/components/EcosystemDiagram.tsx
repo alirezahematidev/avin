@@ -1,3 +1,5 @@
+import type React from 'react'
+
 /** Desktop+mobile icon pair used for the Customer / Merchant nodes. */
 function ScreenIcons({ x, y }: { x: number; y: number }) {
   return (
@@ -13,6 +15,25 @@ function ScreenIcons({ x, y }: { x: number; y: number }) {
       </g>
     </>
   )
+}
+
+/** Props that make a node group act as a link to its section further down the page.
+ *  HashRouter owns the URL hash, so we scroll with scrollIntoView instead of #anchors. */
+function nodeLink(targetId: string, label: string) {
+  const go = () => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  return {
+    className: 'eco-node',
+    role: 'link',
+    tabIndex: 0,
+    'aria-label': `Jump to ${label}`,
+    onClick: go,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        go()
+      }
+    },
+  }
 }
 
 export default function EcosystemDiagram() {
@@ -37,7 +58,7 @@ export default function EcosystemDiagram() {
       </text>
 
       {/* Chef (top) — desktop only */}
-      <g>
+      <g {...nodeLink('tapsi-chef', 'Chef')}>
         <text x="350" y="29" textAnchor="middle" fontFamily="var(--sans)" fontWeight="700" fontSize="17" fill="var(--ink)">
           Chef
         </text>
@@ -53,7 +74,7 @@ export default function EcosystemDiagram() {
       </g>
 
       {/* Customer App (bottom-left) */}
-      <g>
+      <g {...nodeLink('tapsi-customer', 'Customer App')}>
         <circle cx="150" cy="410" r="50" fill="var(--customer)" />
         <ScreenIcons x={150} y={410} />
         <text x="150" y="483" textAnchor="middle" fontFamily="var(--sans)" fontWeight="700" fontSize="17" fill="var(--ink)">
@@ -65,7 +86,7 @@ export default function EcosystemDiagram() {
       </g>
 
       {/* Merchant App (bottom-right) */}
-      <g>
+      <g {...nodeLink('tapsi-merchant', 'Merchant App')}>
         <circle cx="550" cy="410" r="50" fill="var(--merchant)" />
         <ScreenIcons x={550} y={410} />
         <text x="550" y="483" textAnchor="middle" fontFamily="var(--sans)" fontWeight="700" fontSize="17" fill="var(--ink)">

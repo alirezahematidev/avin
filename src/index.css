@@ -1754,3 +1754,23 @@ footer {
   cursor: default;
   backdrop-filter: none;
 }
+
+/* Ecosystem diagram nodes jump to their sub-product section */
+.eco-node {
+  cursor: pointer;
+  outline: none;
+}
+.eco-node circle {
+  transition: filter 0.2s ease;
+}
+.eco-node:hover circle,
+.eco-node:focus-visible circle {
+  filter: brightness(1.12) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+.eco-node:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.sub-product[id] {
+  scroll-margin-top: 90px;
+}
